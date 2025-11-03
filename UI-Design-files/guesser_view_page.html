@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doodle Guesser - Guessing View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bcdee",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101f22",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "mono": ["Source Code Pro", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Spline Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="flex h-screen w-full flex-col">
+<header class="flex w-full items-center justify-between whitespace-nowrap border-b border-gray-200 dark:border-gray-800 px-6 py-3 lg:px-8">
+<div class="flex items-center gap-3">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-lg font-bold leading-tight tracking-tighter text-gray-900 dark:text-white">Doodle Guesser</h1>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-red-500/10 text-red-500 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-red-500/20">
+<span class="truncate">Leave Game</span>
+</button>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<aside class="flex w-72 flex-col border-r border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 p-6">
+<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Players &amp; Scores</h2>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between rounded-lg bg-primary/10 dark:bg-primary/20 p-3 ring-2 ring-primary/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">edit</span>
+<span class="font-bold text-primary">Olivia (Drawing)</span>
+</div>
+<span class="font-bold text-gray-900 dark:text-white">1250</span>
+</div>
+<div class="flex items-center justify-between rounded-lg p-3 hover:bg-gray-500/10">
+<span class="font-medium text-gray-700 dark:text-gray-300">You</span>
+<span class="font-bold text-gray-900 dark:text-white">1100</span>
+</div>
+<div class="flex items-center justify-between rounded-lg p-3 hover:bg-gray-500/10">
+<span class="font-medium text-gray-700 dark:text-gray-300">Liam</span>
+<span class="font-bold text-gray-900 dark:text-white">980</span>
+</div>
+<div class="flex items-center justify-between rounded-lg p-3 hover:bg-gray-500/10">
+<span class="font-medium text-gray-700 dark:text-gray-300">Noah</span>
+<span class="font-bold text-gray-900 dark:text-white">950</span>
+</div>
+</div>
+</aside>
+<div class="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
+<div class="flex w-full flex-1 flex-col items-center gap-4">
+<div class="flex w-full items-center justify-between gap-4 px-4">
+<div class="flex items-center gap-3 rounded-lg bg-gray-200/50 dark:bg-gray-800/50 px-4 py-2">
+<span class="font-semibold text-gray-600 dark:text-gray-400">Round:</span>
+<p class="text-2xl font-bold text-gray-900 dark:text-white">1 of 5</p>
+</div>
+<div class="flex items-center gap-3 rounded-lg bg-gray-200/50 dark:bg-gray-800/50 px-4 py-2">
+<span class="font-semibold text-gray-600 dark:text-gray-400">Timer:</span>
+<p class="font-mono text-2xl font-bold tracking-tight text-gray-900 dark:text-white">0:60</p>
+</div>
+</div>
+<div class="relative h-full min-h-0 w-full flex-1 rounded-xl bg-white shadow-lg dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800">
+<canvas class="h-full w-full"></canvas>
+<div class="absolute inset-0 flex-col items-center justify-center rounded-xl bg-black/70 text-white backdrop-blur-sm flex">
+<p class="text-lg text-gray-300">The word was:</p>
+<h3 class="text-5xl font-bold my-2 text-primary">Rocket Ship</h3>
+<div class="mt-4 flex items-center gap-2 rounded-full bg-green-500/20 px-4 py-2 text-lg font-semibold text-green-400">
+<span class="material-symbols-outlined">check_circle</span>
+<span>You guessed correctly! +120</span>
+</div>
+</div>
+</div>
+<form class="flex w-full max-w-2xl items-end gap-3 pt-4">
+<label class="flex-1">
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Your Guess:</span>
+<input class="form-input mt-1 flex h-12 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-gray-300 bg-white p-3 text-lg font-normal leading-normal text-gray-900 placeholder:text-gray-400 focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/50 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500" placeholder="Type your guess here..." type="text" value=""/>
+</label>
+<button class="flex h-12 min-w-[84px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-6 text-base font-bold leading-normal tracking-[0.015em] text-background-dark shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background-light dark:focus:ring-offset-background-dark">
+<span class="truncate">Submit Guess</span>
+</button>
+</form>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
